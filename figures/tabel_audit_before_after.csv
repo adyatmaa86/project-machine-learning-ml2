@@ -1,0 +1,7 @@
+Parameter metrik integritas,Sebelum cleaning,Sesudah cleaning,Delta,Justifikasi statistik
+Total baris,70000,69976,-24,Baris dipertahankan; 24 duplikat teknis dihapus.
+Jumlah kolom/fitur prediktor,12,16,4,ID dan usia mentah diganti; fitur turunan menambah empat kolom netto.
+Missing values (mentah),0,0,"1,499 sel terimputasi",Nilai tak valid diimputasi memakai statistik train; tidak ada NaN tersisa.
+Nilai mustahil klinis,1411,0,-1411,Nilai di luar pagar/relasi tekanan darah ditandai dan diimputasi; sisa nol.
+Duplikasi teknis,24,0,-24,Rekaman dengan fitur dan target identik dihapus lintas partisi.
+Pencilan numerik (IQR),6951,0,"6,951 nilai di-cap",Batas IQR dari train diterapkan dengan capping tanpa menghapus pasien.
