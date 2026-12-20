@@ -225,3 +225,27 @@ Gunakan contekan ini jika dosen menunjuk gambar/tabel di slide presentasi:
 | `E6_korelasi_spearman.png` | **Cell 37** | Heatmap menunjukkan korelasi sangat kuat ($\rho > 0,80$) antar fitur turunan tensi dan berat badan. | Mengidentifikasi pasangan fitur redundan yang berpotensi menyebabkan ketidakstabilan multikolinearitas. |
 | `E7_vif.png` | **Cell 39** | Sebelum: VIF meledak ribuan. Sesudah eliminasi 3 fitur: semua fitur numerik tersisa memiliki $\text{VIF} < 10$. | Menyelamatkan model linier agar estimasi bobot prediktornya stabil dan interpretasi klinisnya tidak rancu. |
 | `ExDA_dashboard_1halaman.png` / `.pdf` | **Cell 41** | 1 lembar infografis A4 merangkum KPI prevalensi, peringkat risiko, donat CVD, tren usia, dan bar BMI. | Menyajikan *Explanatory Data Analysis* yang komunikatif bagi manajemen rumah sakit dan pengambil keputusan. |
+
+
+---
+
+## 4. Milestone 3: Implementasi dan Perkembangan Eksperimen
+
+Tahap ini mendokumentasikan implementasi awal tiga algoritma klasifikasi pada [`M3_Kelompok01_Notebook.ipynb`](file:///d:/matkul%20smt%205/machine%20learning/T2_Kelompok01_PrediksiPenyakitJantung/M3_Kelompok01_Notebook.ipynb) (serta percobaan awal pada [`percobaan_metode.ipynb`](file:///d:/matkul%20smt%205/machine%20learning/T2_Kelompok01_PrediksiPenyakitJantung/percobaan_metode.ipynb)).
+
+### 4.1 Strategi Validasi & Anti-Leakage
+- **Data Training:** `data/train_clean.csv` (55.983 baris, 16 fitur, target `cardio` seimbang 50:50).
+- **Data Testing:** `data/test_clean.csv` (13.993 baris) **disimpan dan belum digunakan** pada Milestone 3 (akan dipakai satu kali pada akhir Milestone 4).
+- **Validasi:** **5-Fold Stratified Cross-Validation** (`random_state=42`) dengan `StandardScaler` dan `OneHotEncoder` di dalam `Pipeline`.
+
+### 4.2 Tiga Algoritma & Hasil Sementara (5-Fold CV)
+
+| Algoritma | Konfigurasi Awal | Accuracy | Precision | Recall | F1-Score | ROC-AUC | Waktu (detik) |
+| :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
+| **HistGradientBoosting** | `max_iter=150, max_depth=6` | **0.7355** | 0.7574 | **0.6928** | **0.7236** | **0.8025** | **2.53** |
+| **Random Forest** | `n_estimators=100, max_depth=12` | 0.7348 | 0.7617 | 0.6831 | 0.7202 | 0.8007 | 12.63 |
+| **Logistic Regression** | `C=1.0, max_iter=1000` | 0.7306 | **0.7668** | 0.6624 | 0.7108 | 0.7958 | 6.50 |
+
+### 4.3 Catatan Perkembangan
+- **HistGradientBoostingClassifier** sementara unggul pada Accuracy, Recall, F1-Score, ROC-AUC, dan efisiensi waktu komputasi.
+- **Rencana Milestone 4:** Tuning hyperparameter, analisis penyebab perbedaan hasil, serta evaluasi akhir satu kali pada `data/test_clean.csv`.

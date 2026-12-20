@@ -1,3 +1,4 @@
-# Abaikan file dokumen laporan
+# Abaikan file dokumen laporan dan presentasi
 *.docx
 *.pdf
+*.pptx
