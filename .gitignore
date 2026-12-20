@@ -1,0 +1,3 @@
+# Abaikan file dokumen laporan
+*.docx
+*.pdf
